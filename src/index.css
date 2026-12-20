@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 164 45% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 164 45% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 164 45% 9%;
+    --primary: 160 84% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 158 35% 96%;
+    --secondary-foreground: 164 55% 15%;
+    --muted: 160 22% 95%;
+    --muted-foreground: 164 16% 42%;
+    --accent: 174 78% 36%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 25% 88%;
+    --input: 160 25% 88%;
+    --ring: 160 84% 35%;
+    --chart-1: 160 84% 35%;
+    --chart-2: 174 78% 36%;
+    --chart-3: 190 85% 42%;
+    --chart-4: 152 75% 40%;
+    --chart-5: 168 70% 32%;
+    --radius: 1.25rem;
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
+    --background: 164 48% 5%;
+    --foreground: 156 35% 96%;
+    --card: 164 42% 8%;
+    --card-foreground: 156 35% 96%;
+    --popover: 164 42% 8%;
+    --popover-foreground: 156 35% 96%;
+    --primary: 160 84% 44%;
+    --primary-foreground: 164 50% 5%;
+    --secondary: 164 32% 13%;
+    --secondary-foreground: 156 65% 88%;
+    --muted: 164 28% 12%;
+    --muted-foreground: 160 18% 68%;
+    --accent: 174 82% 45%;
+    --accent-foreground: 164 50% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 35% 18%;
+    --input: 164 30% 14%;
+    --ring: 160 84% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary selection:text-primary-foreground;
+  }
+}
+
+.font-serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.executive {
+ --background:240 11% 3.53%; --card:240 10% 7.84%; --foreground:40 20% 97%; --primary:38 92% 50%; --primary-foreground:240 11% 3.53%; --accent:189 94% 43%; --border:0 0% 100% / .08; --muted-foreground:240 6% 73%; --ring:38 92% 50%;
+ background:#08080a;color:hsl(var(--foreground));min-height:100vh;padding-top:18px;
+}
+.executive * {border-color:rgba(255,255,255,.08)}
+.exec-wrap {width:min(92%,1480px);margin-inline:auto}
+.exec-hero {background:radial-gradient(70% 90% at 26% 42%,rgba(6,182,212,.055),transparent 70%);overflow:hidden}
+.hs6-frame {container:hs6 / inline-size}
+.hs6-stage {display:flex;flex-direction:column;gap:36px;padding:clamp(40px,5cqw,80px) 0}
+.hs6-content,.hs6-lower {display:flex;flex-direction:column;gap:26px;justify-content:space-between;min-width:0}
+.hs6-title {font:700 clamp(36px,8cqw,68px)/1.045 var(--font-display);letter-spacing:-.055em;text-wrap:balance}
+.hs6-media {position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden}
+.exec-art {background:#04101f}
+.hs6-lower {align-items:flex-start;gap:clamp(20px,3.6cqw,28px)}
+.hs6-lower .exec-btn:not(.gold){background:transparent;border-color:hsl(var(--foreground)/.55)}
+.hs6-lower .exec-btn:not(.gold):is(:hover,:focus-visible){background:hsl(var(--foreground)/.08);border-color:hsl(var(--foreground))}
+.hs6-lower .exec-btn svg{stroke-width:1.5;width:19px;height:19px}
+@container hs6 (min-width:880px){.hs6-stage{display:grid;grid-template-columns:1fr 47.03cqw;gap:3.6cqw;align-items:stretch}.hs6-media{aspect-ratio:602/628;align-self:center;border-radius:clamp(12px,1.4cqw,18px)}.hs6-title{font-size:4.65cqw}.hs6-lower{gap:16px;font-size:clamp(15px,1.3cqw,19px)}.hs6-lower p{max-width:40ch}}
+.exec-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:14px 19px;font-weight:700;font-size:12px;background:hsl(var(--foreground)/.035);border:1px solid hsl(var(--foreground)/.22);transition:background .25s,border-color .25s;cursor:pointer}
+.exec-btn:hover{border-color:hsl(var(--primary))}.exec-btn svg{transition:transform .25s}.exec-btn:hover svg{transform:translateX(3px)}
+.exec-btn.gold{background:#f59e0b;color:#08080a;box-shadow:0 4px 26px #f59e0b26}.exec-btn.gold:hover{background:#ffb93f}
+.exec-label{font:600 clamp(10px,.9vw,13px)/1.7 var(--font-mono);text-transform:uppercase;letter-spacing:.09em;color:hsl(var(--primary))}
+.exec-section{padding-block:clamp(40px,5vw,84px)}.executive section{scroll-margin-top:110px}
+.exec-section h2{font:700 clamp(32px,4vw,62px)/1.07 var(--font-display);letter-spacing:-.045em;margin-block:14px 34px}
+.exec-panel{background:#121216;border:1px solid #ffffff14;border-radius:22px;transition:border-color .3s}.exec-panel:hover,.exec-panel[open]{border-color:#f59e0b77}
+.exec-panel summary{list-style:none;cursor:pointer}.exec-panel summary::-webkit-details-marker{display:none}.exec-panel h3{font:700 clamp(21px,2vw,30px)/1.2 var(--font-display);letter-spacing:-.025em}.exec-panel p{font-size:15px;line-height:1.7;color:hsl(var(--muted-foreground))}
+.exec-chip{font:500 12px var(--font-mono);padding:7px 12px;border-radius:999px;background:#06b6d410;color:#67dff1;border:1px solid #06b6d433}
+.exec-book{background:radial-gradient(ellipse at bottom,#f59e0b24,transparent 80%),#121216}
+.outline-portfolio-watermark {
+  -webkit-text-stroke: 2px rgba(16, 185, 129, 0.22);
+  color: transparent;
+}
+
+/* Adnan Sheeraz — Dark Luxury Executive (Obsidian Black / Amber Gold) */
+.exec-obsidian {
+  --background: 240 8% 5%;
+  --foreground: 40 25% 96%;
+  --card: 240 6% 8%;
+  --card-foreground: 40 25% 96%;
+  --popover: 240 6% 8%;
+  --popover-foreground: 40 25% 96%;
+  --primary: 38 92% 50%;
+  --primary-foreground: 240 8% 5%;
+  --secondary: 240 5% 11%;
+  --secondary-foreground: 40 25% 96%;
+  --muted: 240 5% 12%;
+  --muted-foreground: 240 5% 66%;
+  --accent: 189 94% 43%;
+  --accent-foreground: 240 8% 5%;
+  --border: 240 6% 17%;
+  --input: 240 6% 17%;
+  --ring: 38 92% 50%;
+  color-scheme: dark;
+}
+
+body:has(.exec-obsidian) {
+  background-color: hsl(240 8% 5%);
+}

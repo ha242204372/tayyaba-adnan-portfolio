@@ -1,0 +1,78 @@
+{
+  "name": "Skill",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Skill or technology name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Application Development",
+        "Front-end Engineering",
+        "Databases & Reporting",
+        "Delivery & SDLC",
+        "Business & Consulting"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "pink"
+      ]
+    },
+    "proficiency": {
+      "type": "number",
+      "description": "Proficiency percentage (0-100)"
+    },
+    "evidence": {
+      "type": "string",
+      "description": "Real-world project evidence or proof of expertise"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

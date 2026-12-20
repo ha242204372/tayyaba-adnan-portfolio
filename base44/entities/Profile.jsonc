@@ -1,0 +1,109 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "owner_name": {
+      "type": "string",
+      "description": "Full name of the portfolio owner"
+    },
+    "role_tag": {
+      "type": "string",
+      "description": "Upper badge tag for domain and positioning"
+    },
+    "headline": {
+      "type": "string",
+      "description": "Executive and business founder headline"
+    },
+    "founder_positioning": {
+      "type": "string",
+      "description": "Business founder and principal technology consultant identity statement"
+    },
+    "introduction": {
+      "type": "string",
+      "description": "Detailed executive summary and background"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key professional and leadership strengths"
+    },
+    "location": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "response_sla": {
+      "type": "string"
+    },
+    "availability": {
+      "type": "string"
+    },
+    "years_experience": {
+      "type": "string"
+    },
+    "regions_served": {
+      "type": "string"
+    },
+    "profile_image_url": {
+      "type": "string"
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "cv_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "owner_name",
+    "headline"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

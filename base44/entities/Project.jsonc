@@ -1,0 +1,98 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Project or system title"
+    },
+    "period": {
+      "type": "string",
+      "description": "Year or timeframe of delivery"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Government Healthcare Systems",
+        "Enterprise & Telecom Applications"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ]
+    },
+    "organization": {
+      "type": "string",
+      "description": "Client, ministry, or enterprise organization"
+    },
+    "role": {
+      "type": "string",
+      "description": "Owner role on the project"
+    },
+    "description": {
+      "type": "string",
+      "description": "Scope, modules, and architecture details"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Technologies and tools used"
+    },
+    "media_url": {
+      "type": "string",
+      "description": "Optional project screenshot or media URL"
+    },
+    "measurable_result": {
+      "type": "string",
+      "description": "Quantified business or operational impact"
+    },
+    "featured": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
